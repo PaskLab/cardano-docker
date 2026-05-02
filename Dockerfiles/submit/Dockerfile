@@ -18,7 +18,7 @@ RUN cabal update && cabal build exe:cardano-submit-api --disable-tests
 
 # Create files structure
 RUN mkdir -p /cardano/config /cardano/bin /cardano/db /cardano/socket /cardano/scripts
-ARG GHC_VERSION=ghc-9.6.4
+ARG GHC_VERSION=ghc-9.10.2
 ARG API_VERSION
 RUN cp -p dist-newstyle/build/${ARCHITECTURE}-linux/${GHC_VERSION}/cardano-submit-api-${API_VERSION}/x/cardano-submit-api/build/cardano-submit-api/cardano-submit-api /cardano/bin
 
