@@ -356,8 +356,6 @@ services:
     image: blockfrost-platform:0.0.2
     entrypoint:
       - /app/blockfrost-platform
-      - --network
-      - mainnet
       - --secret
       - !!!SECRET!!!
       - --reward-address
@@ -376,15 +374,6 @@ services:
     ports:
       - "3000:3000"
     restart: on-failure
-    healthcheck:
-      # Ping the EKG port to see if it responds.
-      # Assuming if EKG isn't up then the rest of cardano-node isn't either.
-      # test: [ "CMD-SHELL", "curl -H \"Accept: application/json\" -f 127.0.0.1:3000 || exit 1" ]
-      #test: [ "CMD-SHELL", "curl -H \"Accept: application/json\" -f -s 127.0.0.1:3000 | jq -e \".healthy == true\" || exit 1" ]
-      test: [ "CMD-SHELL", "curl -H \"Accept: application/json\" -f -s 127.0.0.1:3000 | jq -e \".healthy == true and (.errors | length) == 0\" || exit 1" ]
-      interval: 60s
-      timeout: 10s
-      retries: 5
     labels:
       autoheal: true
     logging:

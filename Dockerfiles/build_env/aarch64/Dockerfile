@@ -6,6 +6,9 @@ LABEL maintainer="https://github.com/pascallapointe"
 # Define environment variables
 ENV PATH=/root/.cabal/bin:/root/.ghcup/bin:$PATH
 ENV DEBIAN_FRONTEND=noninteractive
+# Fix for locale/UTF-8 decoding error during build
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
 
 WORKDIR /root
 
@@ -47,11 +50,16 @@ WORKDIR /root
 RUN git clone https://github.com/input-output-hk/libsodium
 
 WORKDIR /root/libsodium
-RUN git checkout dbb48cce5429cb6585c9034f002568964f1ce567 &&\
-    ./autogen.sh &&\
-    ./configure &&\
-    make &&\
-    make install
+# Include permission fix for config bug
+RUN git checkout dbb48cce5429cb6585c9034f002568964f1ce567 && \
+    git clean -fdx && \
+    ./autogen.sh && \
+    chmod +x build-aux/* && \
+    autoreconf -fiv
+RUN ./configure --build=aarch64-unknown-linux-gnu
+RUN make -j"$(nproc)" && \
+    make install && \
+    ldconfig
 
 ENV LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH"
 ENV PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH"

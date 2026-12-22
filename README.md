@@ -9,11 +9,11 @@ Docker files for setting up Cardano Node environment and more.
 
 * **GHC** version: **9.10.2**
 * **Cabal** version: **3.12.1.0**
-* Supported **cardano-node** version: **10.7.1**
-* Supported **cardano-cli** version: **10.11.0.0**
-* Supported **cardano-submit-api** version: **10.1.1**
-* Supported **mithril** version: **2617.0**
-* Supported **DB-SYNC** version: **13.6.0.6**
+* Supported **cardano-node** version: **11.2.4**
+* Supported **cardano-cli** version: **11.8.0.0**
+* Supported **cardano-submit-api** version: **11.2.4**
+* Supported **mithril** version: **2650.0**
+* Supported **DB-SYNC** version: **13.8.0.0**
 
 ### Building all docker images from source 
 
@@ -52,6 +52,18 @@ This image install dependencies and compilation tooling required by other images
       --build-arg NODE_TAG=${NODE_TAG} \
       --build-arg CLI_TAG=${CLI_TAG} \
       -t cardano_node:${NODE_TAG} Dockerfiles/node
+   ```
+
+#### Amaru Node image
+
+   ```bash
+   ARCHITECTURE=<PROCESSOR_ARCHITECTURE(x86_64 or aarch64)>
+   NODE_TAG=<VERSION_TAG>
+   
+   docker build \
+      --build-arg ARCHITECTURE=${ARCHITECTURE} \
+      --build-arg NODE_TAG=${NODE_TAG} \
+      -t amaru_node:${NODE_TAG} Dockerfiles/amaru
    ```
 
 #### Submit API image
