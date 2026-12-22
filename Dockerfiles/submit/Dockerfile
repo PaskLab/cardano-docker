@@ -4,6 +4,10 @@ LABEL name="cardano_submit"
 LABEL description="Cardano Submit API"
 LABEL maintainer="https://github.com/pascallapointe"
 
+# Fix for locale/UTF-8 decoding error during build
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
 WORKDIR /root
 
 # Download cardano-node repository
